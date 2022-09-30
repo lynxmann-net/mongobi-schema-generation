@@ -25,9 +25,12 @@ type secrets struct {
 
 func getSecret(sess *session.Session) (*secrets, error) {
 	var s secrets
+	env := os.Getenv("MONGOBI_ENV")
 	svc := secretsmanager.New(sess)
 	result, err := svc.GetSecretValue(&secretsmanager.GetSecretValueInput{
-		SecretId: aws.String("sysops/mongobi/uat/creds"),
+		SecretId: aws.String(
+			fmt.Sprintf("sysops/mongobi/%s/creds", env),
+		),
 	})
 	if err != nil {
 		return &s, err
